@@ -44,7 +44,6 @@ h2{font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spac
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:64px 1fr 1.5fr 28px;grid-template-areas:"n t r c";gap:6px 16px;align-items:center;padding:24px 0}
 summary::-webkit-details-marker{display:none}
-.n{grid-area:n;font-weight:800;font-size:15px;color:var(--blue)}
 .t{grid-area:t;font-weight:800;font-size:21px;line-height:1.25}
 .r{grid-area:r;font-size:15px;color:var(--muted)}
 .c{grid-area:c;width:12px;height:12px;border-right:3px solid var(--navy);border-bottom:3px solid var(--navy);transform:rotate(45deg);justify-self:center;margin-top:-5px;transition:transform .2s}
@@ -91,75 +90,109 @@ footer>svg{position:absolute;left:0;bottom:100%;width:100%;height:120px;display:
   body::before{background-position:right -45% top 0;opacity:.7}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c{transition:none}}
+
+/* v3: logo fixo, botões do menu, ícones, fotos */
+html{scroll-padding-top:128px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97)}
+.top{padding:14px 0}
+.top img{height:104px;transition:height .2s}
+header.enc .top img{height:70px}
+nav{gap:12px}
+nav a{font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--navy);border:2px solid var(--navy);border-radius:2px;padding:11px 22px}
+nav a:hover{background:var(--navy);color:var(--white);border-color:var(--navy)}
+nav a.dest{background:var(--navy);color:var(--white)}
+nav a.dest:hover{background:#14153a}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:64px 0 96px}
+.hero.sem-foto{display:block;padding:96px 0 120px}
+h1{max-width:16ch}
+.hero p{max-width:46ch}
+.foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:8px solid var(--blue)}
+.sobre p+p{margin-top:16px}
+summary{grid-template-columns:76px 1fr 1.5fr 28px;grid-template-areas:"i t r c"}
+.ico{grid-area:i;width:56px;height:56px;background:var(--gray);border:1px solid var(--line);display:grid;place-items:center}
+.ico svg{width:30px;height:30px;fill:none;stroke:var(--blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:32px;align-items:start;padding:0 44px 30px 92px;max-width:none}
+.corpo.solo{grid-template-columns:minmax(0,1fr)}
+.txt{max-width:74ch}
+.txt p+p{margin-top:12px}
+.corpo figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:860px){
+  html{scroll-padding-top:150px}
+  .top img{height:60px}
+  header.enc .top img{height:46px}
+  nav{gap:8px;width:100%}
+  nav a{padding:9px 14px;font-size:14px;flex:1;text-align:center}
+  .hero,.hero.sem-foto{display:block;padding:40px 0 56px}
+  .foto{margin-top:32px}
+  summary{grid-template-columns:56px 1fr 28px;grid-template-areas:"i t c" ". r r"}
+  .ico{width:46px;height:46px}
+  .corpo{grid-template-columns:1fr;padding:0 6px 24px 6px}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-praga" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="4" ry="5.5"/><path d="M9 8.5a3 3 0 0 1 6 0M12 8.5v11M8 12l-4-2M16 12l4-2M8 15.5l-4 1M16 15.5l4 1M8.5 19l-3 2.5M15.5 19l3 2.5M10 5.5L8 3M14 5.5L16 3"/></symbol>
+<symbol id="i-capina" viewBox="0 0 24 24"><path d="M12 21v-9M4 21h16M12 12C12 8 9 5.5 5 5.5c0 4 2.5 6.5 7 6.5zM12 14c0-3 2.2-5 6-5 0 3-2 5-6 5z"/></symbol>
+<symbol id="i-silo" viewBox="0 0 24 24"><path d="M7 21V8a5 5 0 0 1 10 0v13M7 11h10M7 15h10M5 21h14"/></symbol>
+<symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3zM9.5 14a2.6 2.6 0 0 0 2.5 2.5"/></symbol>
+<symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6zM8.7 12l2.4 2.4 4.3-4.6"/></symbol>
+<symbol id="i-brilho" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+</defs></svg>
 
 <header>
   <div class="wrap top">
     <a href="#topo" aria-label="Pest Control - início"><img src="logo.png" alt="Pest Control - Controle Integrado de Pragas"></a>
-    <nav aria-label="Principal"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#parceiros">Parceiros</a><a href="#contato">Contato</a></nav>
+    <nav aria-label="Principal"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#parceiros">Parceiros</a><a href="#contato" class="dest">Contato</a></nav>
   </div>
 </header>
 
 <main id="topo">
   <div class="wrap hero">
     <div>
-      <h1>Prevenção e controle técnico de pragas.</h1>
-      <p>Atendimento a indústrias, armazéns, comércios, hotéis, residências e instituições em geral.</p>
+      <h1>Prevenção e Controle Integrado de Pragas</h1>
+      <p>Soluções técnicas especializadas para o agronegócio, indústrias, armazéns, comércios e ambientes urbanos.</p>
       <div class="acoes"><a class="btn" href="#contato">Solicitar atendimento</a><a class="link" href="#servicos">Conheça os serviços</a></div>
     </div>
-      </div>
+    <!-- Foto aérea (drone) de unidade armazenadora: salve como img/hero-armazem.jpg -->
+    <figure class="foto"><img src="img/hero-armazem.jpg" alt="Vista aérea de uma unidade armazenadora" onerror="this.closest('.hero').classList.add('sem-foto');this.parentNode.remove()"></figure>
+  </div>
 
   <section id="sobre"><div class="wrap sobre">
     <h2>Sobre a Pest Control</h2>
-    <p>A Pest Control é uma empresa especializada em Controle Integrado de Pragas Urbanas e de Produtos Armazenados, atuando com foco em prevenção, controle técnico e redução de riscos sanitários e operacionais.</p>
+    <div>
+      <p>A Pest Control é uma empresa especializada em Controle Integrado de Pragas e soluções ambientais, atuando na prevenção, proteção e segurança de ambientes urbanos, comerciais, industriais e unidades armazenadoras.</p>
+      <p>Oferecemos soluções técnicas para empresas, estabelecimentos comerciais, residências e o agronegócio, atendendo às necessidades de diferentes segmentos com serviços especializados e práticas eficientes. Nosso trabalho é pautado pela qualidade, responsabilidade técnica e compromisso com a proteção de pessoas, patrimônios, produtos e meio ambiente.</p>
+    </div>
   </div></section>
 
   <section id="servicos"><div class="wrap">
     <h2>Serviços</h2>
     <div class="lista">
 
-      <details><summary><span class="n">01</span><span class="t">Controle de pragas</span><span class="r">Prevenção, monitoramento e controle técnico de pragas urbanas e de produtos armazenados.</span><i class="c"></i></summary>
-        <div class="corpo">
-          <p>Controle Integrado de Pragas Urbanas e de Produtos Armazenados, atuando com foco na prevenção, monitoramento e controle técnico de pragas, visando à proteção da saúde, do patrimônio e da segurança sanitária de seus clientes.</p>
-          <p>A empresa conta com equipe técnica qualificada, equipamentos adequados e procedimentos baseados nas boas práticas de Manejo Integrado de Pragas (MIP), utilizando produtos domissanitários devidamente registrados nos órgãos competentes e tecnologias que priorizam a segurança das pessoas, dos animais e do meio ambiente.</p>
-        </div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-praga"/></svg></span><span class="t">Controle Integrado de Pragas</span><span class="r">Prevenção, monitoramento e controle técnico de pragas urbanas e de produtos armazenados.</span><i class="c"></i></summary>
+        <div class="corpo"><div class="txt"><p>A Pest Control oferece soluções especializadas em Controle Integrado de Pragas, atuando na prevenção, monitoramento e controle de insetos, roedores e outras pragas que possam comprometer a saúde, o patrimônio, a segurança sanitária e a qualidade dos produtos armazenados.</p><p>Contamos com equipe técnica qualificada, equipamentos adequados e procedimentos fundamentados nas boas práticas de Manejo Integrado de Pragas (MIP). Utilizamos produtos devidamente registrados nos órgãos competentes e tecnologias apropriadas para cada ambiente, priorizando a eficiência dos tratamentos, a segurança das pessoas, dos animais e a preservação do meio ambiente.</p></div>
+          <figure><img src="img/servico-controle-pragas.jpg" alt="Técnico aplicando controle de pragas" loading="lazy" onerror="this.closest('.corpo').classList.add('solo');this.parentNode.remove()"></figure></div></details>
 
-      <details><summary><span class="n">02</span><span class="t">Capina química</span><span class="r">Manejo de plantas daninhas em áreas industriais, comerciais, agrícolas e de armazenamento.</span><i class="c"></i></summary>
-        <div class="corpo">
-          <p>A capina química é uma importante ferramenta para o manejo e controle de plantas daninhas em áreas industriais, comerciais, agrícolas e de armazenamento, contribuindo para a manutenção, organização, limpeza e conservação das áreas internas e externas das unidades.</p>
-          <p>O crescimento excessivo de plantas daninhas pode comprometer a circulação de pessoas e veículos, dificultar atividades operacionais, favorecer o abrigo e a proliferação de pragas, além de prejudicar a conservação das instalações, cercamentos, vias de acesso e demais estruturas da unidade.</p>
-          <p>Dessa forma, a Pest Control busca executar os serviços de forma planejada e tecnicamente adequada, considerando as características de cada área, as condições climáticas e operacionais e as necessidades específicas do contratante.</p>
-        </div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-capina"/></svg></span><span class="t">Capina Química</span><span class="r">Manejo e controle de plantas daninhas em áreas industriais, comerciais, agrícolas e de armazenamento.</span><i class="c"></i></summary>
+        <div class="corpo"><div class="txt"><p>A capina química é uma importante ferramenta no manejo e controle de plantas daninhas em áreas industriais, comerciais, agrícolas e de armazenamento, contribuindo para a limpeza, organização, conservação e manutenção das áreas internas e externas das instalações.</p><p>O crescimento excessivo da vegetação pode comprometer a circulação de pessoas e veículos, dificultar as atividades operacionais, favorecer o abrigo de pragas e prejudicar a conservação de instalações, cercamentos, vias de acesso e demais estruturas.</p><p>A Pest Control realiza os serviços de forma planejada e tecnicamente adequada, considerando as características de cada ambiente, as condições climáticas e operacionais e as necessidades específicas de cada contratante, buscando eficiência no controle da vegetação e conservação das áreas tratadas.</p></div>
+          <figure><img src="img/servico-capina-quimica.jpg" alt="Aplicação de capina química em área externa" loading="lazy" onerror="this.closest('.corpo').classList.add('solo');this.parentNode.remove()"></figure></div></details>
 
-      <details><summary><span class="n">03</span><span class="t">Expurgo</span><span class="r">Eliminação de infestações em grãos armazenados, com fumigantes aplicados de forma controlada.</span><i class="c"></i></summary>
-        <div class="corpo">
-          <p>Controle Integrado de Pragas Urbanas e de Produtos Armazenados, atuando com foco em prevenção, controle técnico e eliminação de infestações em ambientes de armazenagem.</p>
-          <p>A empresa conta com equipe técnica qualificada, equipamentos adequados e procedimentos baseados em boas práticas de manejo de pragas em grãos armazenados, seguindo rigorosamente normas de segurança química, sanitária e ocupacional aplicáveis ao setor.</p>
-          <p>O objetivo dos serviços de expurgo é promover a eliminação de infestações ativas de pragas em massa de grãos armazenados, por meio de aplicação controlada de fumigantes, garantindo segurança operacional e preservação da qualidade do produto armazenado.</p>
-        </div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-silo"/></svg></span><span class="t">Expurgo e Fumigação</span><span class="r">Controle de infestações em grãos armazenados por meio de tratamentos técnicos com fumigantes, aplicados de forma controlada e segura.</span><i class="c"></i></summary>
+        <div class="corpo"><div class="txt"><p>O expurgo é um tratamento destinado ao controle de infestações de insetos em grãos armazenados, atuando diretamente na massa de grãos por meio da aplicação controlada de fumigantes. O procedimento visa eliminar as pragas presentes no produto, contribuindo para a preservação da qualidade e das condições adequadas de armazenamento.</p><p>A Pest Control conta com equipe técnica qualificada, equipamentos apropriados e procedimentos fundamentados nas boas práticas de manejo de pragas em produtos armazenados. Os serviços são executados em conformidade com as normas de segurança química, sanitária e ocupacional aplicáveis, considerando as características de cada operação e as particularidades das estruturas de armazenagem.</p></div>
+          <figure><img src="img/servico-expurgo.jpg" alt="Expurgo em grãos armazenados" loading="lazy" onerror="this.closest('.corpo').classList.add('solo');this.parentNode.remove()"></figure></div></details>
 
-      <details><summary><span class="n">04</span><span class="t">Limpeza de reservatórios</span><span class="r">Limpeza, higienização e desinfecção de reservatórios de água.</span><i class="c"></i></summary>
-        <div class="corpo">
-          <p>Limpeza, higienização e desinfecção de reservatórios de água, atuando com foco na preservação da qualidade da água destinada ao consumo humano e no atendimento às exigências sanitárias vigentes.</p>
-          <p>A empresa dispõe de equipe técnica capacitada, equipamentos apropriados e procedimentos padronizados, executando os serviços com segurança, eficiência e responsabilidade ambiental.</p>
-          <p>A limpeza periódica dos reservatórios é uma medida preventiva essencial para remover sedimentos, incrustações, lodos e outras impurezas que possam comprometer a qualidade da água, contribuindo para a conservação do sistema de abastecimento e para a segurança dos usuários.</p>
-        </div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gota"/></svg></span><span class="t">Limpeza de Reservatórios</span><span class="r">Limpeza, higienização e desinfecção de reservatórios de água.</span><i class="c"></i></summary>
+        <div class="corpo"><div class="txt"><p>A limpeza e higienização de reservatórios são fundamentais para preservar a qualidade da água destinada ao consumo humano, contribuindo para a segurança sanitária e o atendimento às exigências legais e sanitárias vigentes.</p><p>A Pest Control conta com equipe capacitada, equipamentos apropriados e procedimentos técnicos padronizados, realizando os serviços com segurança, eficiência e responsabilidade ambiental.</p><p>A manutenção periódica dos reservatórios permite remover sedimentos, lodos, incrustações e outras impurezas que possam comprometer a qualidade da água, contribuindo para a conservação das estruturas de armazenamento e para a segurança dos usuários.</p></div>
+          <figure><img src="img/servico-reservatorios.jpg" alt="Limpeza de reservatório de água" loading="lazy" onerror="this.closest('.corpo').classList.add('solo');this.parentNode.remove()"></figure></div></details>
 
-      <details><summary><span class="n">05</span><span class="t">Profilaxia</span><span class="r">Métodos preventivos e corretivos para higiene, segurança e controle sanitário.</span><i class="c"></i></summary>
-        <div class="corpo">
-          <p>Controle Integrado de Pragas Urbanas e de Produtos Armazenados, atuando com foco em prevenção, controle técnico e redução de riscos sanitários e operacionais.</p>
-          <p>A empresa dispõe de equipe técnica qualificada, equipamentos adequados e procedimentos baseados em boas práticas de manejo integrado de pragas, atendendo diferentes segmentos como indústrias, armazéns, comércios, hotéis, residências e instituições em geral.</p>
-          <p>O objetivo dos serviços é promover condições adequadas de higiene, segurança e controle sanitário, por meio de métodos preventivos e corretivos, com uso racional de produtos domissanitários devidamente registrados.</p>
-        </div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-escudo"/></svg></span><span class="t">Profilaxia em Ambientes e Unidades Armazenadoras</span><span class="r">Tratamentos preventivos e corretivos voltados à higienização, preparação de ambientes e prevenção de infestações.</span><i class="c"></i></summary>
+        <div class="corpo"><div class="txt"><p>A profilaxia consiste na aplicação de métodos e procedimentos técnicos destinados à prevenção e redução de riscos de infestação em ambientes, instalações e estruturas de armazenamento. Seu objetivo é preparar e manter os locais em condições adequadas de higiene e controle sanitário, reduzindo a presença de pragas e possíveis focos de contaminação.</p><p>A Pest Control realiza tratamentos profiláticos em armazéns, silos, moegas, indústrias e demais instalações, utilizando produtos e métodos adequados às características de cada ambiente. Os procedimentos são executados por equipe técnica qualificada, com equipamentos apropriados e seguindo as boas práticas de manejo integrado de pragas e as normas de segurança aplicáveis.</p><p>Esses tratamentos contribuem para a conservação das instalações, a proteção dos produtos armazenados e a prevenção de infestações, auxiliando na manutenção das condições sanitárias e operacionais das unidades.</p></div>
+          <figure><img src="img/servico-profilaxia.jpg" alt="Profilaxia em unidade armazenadora" loading="lazy" onerror="this.closest('.corpo').classList.add('solo');this.parentNode.remove()"></figure></div></details>
 
-      <details><summary><span class="n">06</span><span class="t">Sanitização</span><span class="r">Redução de riscos sanitários e operacionais em indústrias, comércios, hotéis e residências.</span><i class="c"></i></summary>
-        <div class="corpo">
-          <p>Controle Integrado de Pragas Urbanas e de Produtos Armazenados, atuando com foco em prevenção, controle técnico e redução de riscos sanitários e operacionais.</p>
-          <p>A empresa dispõe de equipe técnica qualificada, equipamentos adequados e procedimentos baseados em boas práticas de manejo integrado de pragas, atendendo diferentes segmentos como indústrias, armazéns, comércios, hotéis, residências e instituições em geral.</p>
-          <p>O objetivo dos serviços é promover condições adequadas de higiene, segurança e controle sanitário, por meio de métodos preventivos e corretivos, com uso racional de produtos domissanitários devidamente registrados.</p>
-        </div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-brilho"/></svg></span><span class="t">Sanitização</span><span class="r">Redução de riscos sanitários e operacionais em indústrias, comércios, hotéis e residências.</span><i class="c"></i></summary>
+        <div class="corpo"><div class="txt"><p>Controle Integrado de Pragas Urbanas e de Produtos Armazenados, atuando com foco em prevenção, controle técnico e redução de riscos sanitários e operacionais.</p><p>A empresa dispõe de equipe técnica qualificada, equipamentos adequados e procedimentos baseados em boas práticas de manejo integrado de pragas, atendendo diferentes segmentos como indústrias, armazéns, comércios, hotéis, residências e instituições em geral.</p><p>O objetivo dos serviços é promover condições adequadas de higiene, segurança e controle sanitário, por meio de métodos preventivos e corretivos, com uso racional de produtos domissanitários devidamente registrados.</p></div>
+          <figure><img src="img/servico-sanitizacao.jpg" alt="Sanitização de ambiente" loading="lazy" onerror="this.closest('.corpo').classList.add('solo');this.parentNode.remove()"></figure></div></details>
 
     </div>
   </div></section>
@@ -167,8 +200,13 @@ footer>svg{position:absolute;left:0;bottom:100%;width:100%;height:120px;display:
   <section id="parceiros"><div class="wrap">
     <h2>Parceiros</h2>
     <div class="grade">
-      <!-- Para adicionar um parceiro (com autorização por escrito): troque o texto por <img src="parceiros/nome.png" alt="Nome do parceiro"> -->
+      <!-- Para trocar o nome pelo logo (com autorização do parceiro): salve em parceiros/ e use <img src="parceiros/nome.png" alt="Nome do parceiro"> -->
       <div class="slot nome"><span><b>Fazenda Avarado</b>Balsas - MA</span></div>
+      <div class="slot nome"><span><b>Agrex</b></span></div>
+      <div class="slot nome"><span><b>Cargill</b></span></div>
+      <div class="slot nome"><span><b>Nova Agri</b></span></div>
+      <div class="slot nome"><span><b>Taesa</b></span></div>
+      <div class="slot nome"><span><b>CHS</b></span></div>
     </div>
     <p class="nota">Só exibimos marcas de parceiros que autorizaram o uso por escrito.</p>
   </div></section>
@@ -184,11 +222,11 @@ footer>svg{position:absolute;left:0;bottom:100%;width:100%;height:120px;display:
       </label>
       <label>Serviço de interesse
         <select id="servico">
-          <option>Controle de pragas</option>
-          <option>Capina química</option>
-          <option>Expurgo</option>
-          <option>Limpeza de reservatórios</option>
-          <option>Profilaxia</option>
+          <option>Controle Integrado de Pragas</option>
+          <option>Capina Química</option>
+          <option>Expurgo e Fumigação</option>
+          <option>Limpeza de Reservatórios</option>
+          <option>Profilaxia em Ambientes e Unidades Armazenadoras</option>
           <option>Sanitização</option>
           <option>Outro assunto</option>
         </select>
@@ -221,6 +259,8 @@ footer>svg{position:absolute;left:0;bottom:100%;width:100%;height:120px;display:
 <script>
   // Número corporativo montado em partes: não aparece escrito em nenhum lugar da página.
   const NUMERO = ["55", "34", "98415", "9251"].join("");
+  const cab=document.querySelector("header"),enc=()=>cab.classList.toggle("enc",scrollY>40);
+  enc();addEventListener("scroll",enc,{passive:true});
   document.getElementById("ano").textContent = new Date().getFullYear();
   document.getElementById("form").addEventListener("submit", e => {
     e.preventDefault();
