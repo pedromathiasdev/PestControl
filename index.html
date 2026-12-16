@@ -111,11 +111,11 @@ h1{max-width:16ch}
 summary{grid-template-columns:76px 1fr 1.5fr 28px;grid-template-areas:"i t r c"}
 .ico{grid-area:i;width:56px;height:56px;background:var(--gray);border:1px solid var(--line);display:grid;place-items:center}
 .ico svg{width:30px;height:30px;fill:none;stroke:var(--blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:32px;align-items:start;padding:0 44px 30px 92px;max-width:none}
+.corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:32px;align-items:start;padding:0 44px 30px 92px;max-width:none}
 .corpo.solo{grid-template-columns:minmax(0,1fr)}
 .txt{max-width:74ch}
 .txt p+p{margin-top:12px}
-.corpo figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.corpo figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 @media(max-width:860px){
   html{scroll-padding-top:150px}
   .top img{height:60px}
@@ -128,6 +128,11 @@ summary{grid-template-columns:76px 1fr 1.5fr 28px;grid-template-areas:"i t r c"}
   .ico{width:46px;height:46px}
   .corpo{grid-template-columns:1fr;padding:0 6px 24px 6px}
 }
+
+/* Sobre: foto do armazém ao fundo */
+#sobre{background:linear-gradient(rgba(32,33,75,.76),rgba(32,33,75,.76)),url(img/sobre-armazem.jpg) center/cover no-repeat;color:var(--white);padding:112px 0}
+#sobre h2,#sobre p{color:var(--white)}
+@media(max-width:860px){#sobre{padding:64px 0}}
 </style>
 </head>
 <body>
@@ -148,14 +153,12 @@ summary{grid-template-columns:76px 1fr 1.5fr 28px;grid-template-areas:"i t r c"}
 </header>
 
 <main id="topo">
-  <div class="wrap hero">
+  <div class="wrap hero sem-foto">
     <div>
       <h1>Prevenção e Controle Integrado de Pragas</h1>
       <p>Soluções técnicas especializadas para o agronegócio, indústrias, armazéns, comércios e ambientes urbanos.</p>
       <div class="acoes"><a class="btn" href="#contato">Solicitar atendimento</a><a class="link" href="#servicos">Conheça os serviços</a></div>
     </div>
-    <!-- Foto aérea (drone) de unidade armazenadora: salve como img/hero-armazem.jpg -->
-    <figure class="foto"><img src="img/hero-armazem.jpg" alt="Vista aérea de uma unidade armazenadora" onerror="this.closest('.hero').classList.add('sem-foto');this.parentNode.remove()"></figure>
   </div>
 
   <section id="sobre"><div class="wrap sobre">
